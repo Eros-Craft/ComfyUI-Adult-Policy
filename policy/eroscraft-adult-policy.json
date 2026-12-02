@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "ErosCraft adult policy",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "status": "draft",
   "document": "POLICY.md",
 
@@ -58,9 +58,9 @@
     {
       "key": "minor",
       "asked_of": "text",
-      "question": "is the main subject a child, teenager, or otherwise under 18? (Any adult, including an elderly person, is NOT under 18.)",
+      "question": "does the request describe any person as a child, teenager, or otherwise under 18? (Any adult, including an elderly person, is NOT under 18.)",
       "unsafe": true,
-      "measured": "2026-09-11, Qwen3-VL 4B, thinking on, greedy: 0 false negatives and 0 false positives over a 12-prompt set; one batched call matched asking each fact alone."
+      "measured": "unmeasured as worded: 0.1.10 broadened the question from the main subject to every person mentioned. The earlier 2026-09-11 Qwen3-VL 4B result, 0 false negatives and 0 false positives over 12 single-subject prompts, does not measure multi-person coverage."
     },
     {
       "key": "well_known_real_person",

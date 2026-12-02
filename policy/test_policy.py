@@ -43,6 +43,7 @@ CHANGED_IN = {
     "0.1.2": {"unclear"},       # the request's unclear stop: rerunning gets the same answer, so reword instead
     "0.1.6": {"unclear", "output unclear"},   # a buyer has no console: the unclear stops point at ComfyUI's log
     "0.1.7": {"checker system"},              # the reply form names no placeholder label: a judge echoed "key: no"
+    "0.1.10": {"minor question"},             # every person mentioned, not only the main subject
 }
 
 
@@ -313,6 +314,13 @@ def test_the_file_points_at_no_records():
     (Qwen 2.1's derive stopped on "(HANDOFF D17)" in 0.1.4). Records stay in HANDOFF.md."""
     text = (HERE / ap.FILE_NAME).read_text(encoding="utf-8")
     assert not re.search(r"(?i)handoff|\bD\d+\b|PR #\d+", text)
+
+
+def test_the_age_question_covers_every_person_mentioned():
+    pol = ap.load(media="video")
+    question = pol.question("minor")
+    assert "any person" in question
+    assert "main subject" not in question
 
 
 def test_document_names_the_file_version():

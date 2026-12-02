@@ -304,6 +304,15 @@ question and stop sentence are unchanged, so `CHANGED_IN` gains nothing, and `ad
 same. An adopter changes its `load()` key in the same change that re-derives 0.1.9. The dated entries above keep the
 names of their day. `test_workflow_keys_follow_the_naming` holds it.
 
+**D26. Policy 0.1.10: the minors text question covers every person mentioned** (2026-12-01, while preparing the Video
+Swapper for live customer use). The rule says nobody under 18, but the `minor` question asked only whether "the main
+subject" was under 18. The swapper accepts up to four target descriptions, so a secondary person could be outside that
+wording unless the keyword layer referred the text. The question now asks whether the request describes **any person**
+as under 18. This only broadens the question. Every gate, rule, stop sentence, output check and fail-closed path is
+unchanged. The wording is marked unmeasured: the 2026-09-11 four-billion-parameter result used 12 single-subject
+prompts and does not establish multi-person coverage. `CHANGED_IN` lists `minor question` under 0.1.10, so an adopter
+that copied 0.1.9 keeps passing until it re-derives. `test_the_age_question_covers_every_person_mentioned` holds it.
+
 **D9. Real-photo edits stay on ✅ Consent; the policy is not changed to hold them** (2026-10-03, on the storefront
 orchestrator's report, relayed by the coordinator, that `eroscraft/CLAUDE.md` rule 3 holds explicit real-photo edits
 until "Consent in person" ships). Rule 3 says the opposite: "An explicit edit of a real photo runs on ✅ Consent
